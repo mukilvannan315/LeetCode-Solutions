@@ -1,0 +1,35 @@
+class Solution:
+    def threeSum(self, nums: list[int]) -> list[list[int]]:
+
+        ans = []
+        nums.sort()
+        seen = set()
+
+        for k in range(len(nums)-2):
+
+            left = k+1
+            right = len(nums)-1
+
+            target = - nums[k]
+
+            while left<right:
+
+                if nums[left]+nums[right]==target:
+
+                    if (nums[k],nums[left],nums[right]) not in seen:
+
+                        ans.append([nums[k],nums[left],nums[right]])
+                        seen.add((nums[k],nums[left],nums[right]))
+
+                    left+=1
+                    right-=1
+
+                elif nums[left]+nums[right]>target:
+
+                    right-=1
+
+                else:
+
+                    left+=1
+
+        return ans
