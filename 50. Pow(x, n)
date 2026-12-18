@@ -1,0 +1,10 @@
+class Solution:
+    def myPow(self, x, n):
+
+        N = abs(n)
+        ans = 1
+
+        for _ in range(N):
+            ans *= x
+
+        return 1 / ans if n < 0 else ans
